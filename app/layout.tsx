@@ -23,6 +23,7 @@ export const metadata: Metadata = {
   applicationName: siteName,
   authors: [author],
   creator: author.name,
+  verification: { google: "hs_e2PE9YaNOcXL7ARBGWUMXwVYaZEn5fvnV4h0XK-k" },
 };
 
 export const viewport: Viewport = {
