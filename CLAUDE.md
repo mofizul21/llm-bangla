@@ -25,6 +25,7 @@ https://algo.monster/courses/llm/llm_course_introduction
 - `components/json-ld.tsx`: structured data. `app/sitemap.ts`, `app/robots.ts` and `app/llms.txt/route.ts` build from `lessons.ts`; add new non-lesson pages to the sitemap by hand.
 - `app/contact/actions.ts`: emails the form through Resend. Needs `RESEND_API_KEY` and `CONTACT_TO_EMAIL` (see README). The repo is public, so never put the address in code.
 - Logo: `app/icon.svg`, repeated in `components/logo.tsx`; `favicon.ico`, `apple-icon.png` and `public/icon-*.png`, `public/og.png` are rendered from it.
+- `public/google1961079af646c24f.html` is the Google Search Console verification file. Keep it: Google rechecks it. It replaced a meta tag, so do not add one back.
 - The privacy page says there are no cookies, analytics or database. Update it if that changes.
 - `app/page.tsx` is lesson 1; the rest are `app/lessons/<slug>/page.tsx`.
 - `app/globals.css`: all styles. Avoid class names that are Tailwind utilities (`table`, `contents`); they clash.
@@ -41,9 +42,13 @@ https://algo.monster/courses/llm/llm_course_introduction
 - 44 pages follow the AlgoMonster course: intro, fundamentals (5), linear algebra (4), Modules 1-4 (5, 7, 11, 11).
 - Module 5 (9) is our own addition. Course goal: the student trains a tiny story model (`golpo`, Bangla and English) and runs it in Ollama.
 - Now: the owner is studying the full course from lesson 1, and will build the model in Module 5 after that. No pages are pending.
+- The site is live at https://llm-bangla.vercel.app; a push to `main` deploys it. Header, footer, info pages, contact form and SEO were added on 2026-12-12.
+- The contact form sends nothing until the owner sets its two variables in Vercel. Not confirmed as done yet.
 - Ollama 0.40.22 is installed on the owner's Mac, with a tested `golpo` already in it. `ollama create golpo` in Module 5 will replace it with the owner's own.
 
 ## Finishing work
+
+After any notable change (new page, feature, service, setting, file that must stay, or owner decision), update this file in the same commit. Keep it short and fix lines that are no longer true.
 
 When a change is done and lint, build and page checks pass, commit and push to `main` without asking.
 
