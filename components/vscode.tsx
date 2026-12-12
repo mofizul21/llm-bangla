@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { CopyButton } from "./copy-button";
 
 const KEYWORDS = new Set(
-  "and as def else False for from if import in is lambda None not or return True while with".split(" "),
+  "and as assert class def else False for from if import in is lambda None not or return True while with".split(" "),
 );
 const BUILTINS = new Set("dict float int len list print range round str sum zip".split(" "));
 

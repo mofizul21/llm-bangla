@@ -30,14 +30,11 @@ https://algo.monster/courses/llm/llm_course_introduction
 3. Create `app/lessons/<slug>/page.tsx`, using an existing lesson as the pattern. Wrap `VSCode` in `<div className="wide">`.
 4. Run `npx eslint .` and `npx next build`, then check the page at desktop and mobile widths.
 
-## Progress: 15 of 44 pages
+## Progress: 22 of 44 pages
 
-Done: course intro, fundamentals (5), linear algebra (4), Module 1 (5).
+Done: course intro, fundamentals (5), linear algebra (4), Module 1 (5), Module 2 (7).
 
 Remaining, in order:
 
-- Module 2 (7): introduction; functions with learnable parameters; matrix multiplication; predict next word; embeddings to logits; softmax; building a next-word predictor
 - Module 3 (11): introduction; weighted context; queries and keys; Q and K matrices; attention dimensions; scores to weights; values; attention head end to end; multi-head attention; positional encoding; context-aware predictor
 - Module 4 (11): introduction; layer normalization; residual connections; assembling the model; why attention alone isn't enough; activation functions; feed-forward networks; sampling strategies; autoregressive generation; the complete picture; "Attention Is All You Need" paper to practice
-
-Not tested yet: the copy button in the VS Code view.
