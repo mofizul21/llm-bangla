@@ -1,0 +1,21 @@
+সকালে মিনা মাঠে গেল। সেখানে সে একটি লাল বল পেল। একটু পরে হাসানের সঙ্গে দেখা হলো। মিনা হাসানকে বলটি দেখাল। হাসান বলল, কী সুন্দর লাল বল! সেদিন মিনা খুব খুশি ছিল।
+   ট্রেনিংয়ে হুবহু ছিল? False 
+
+সকালে মিনা মেলায় গেল। সেখানে সে একটি নীল বেলুন কিনল। একটু পরে করিমের সঙ্গে দেখা হলো। হঠাৎ মিনার বেলুনটি হারিয়ে গেল। করিম বেলুনটি খুঁজে আনল। মিনা বলল, ধন্যবাদ করিম! তারপর দুজনে একসঙ্গে বাড়ি ফিরল।
+   ট্রেনিংয়ে হুবহু ছিল? False 
+
+One morning Mina went to school. There Mina found a blue pen. Soon Mina met Roni. Mina showed the pen to Roni. Roni said, what a nice blue pen! Then they went home together.
+   ট্রেনিংয়ে হুবহু ছিল? True 
+
+One morning Mina went to the fair. The sun was bright. There Mina bought a blue doll. Soon Mina met Raju. Mina showed the doll to Raju. Raju said, what a nice blue doll! Then they went home together.
+   ট্রেনিংয়ে হুবহু ছিল? False 
+
+Once upon a time Karim went to the fair. The sun was bright. There Karim bought a red doll. Soon Karim met Roni. Karim showed the doll to Roni. Roni said, what a nice red doll! Karim was very happy that day.
+   ট্রেনিংয়ে হুবহু ছিল? False 
+
+Once upon a time Rina went to the garden. There Rina saw a red flower. Soon Rina met Roni. Rina showed the flower to Roni. Roni said, what a nice red flower! Then they went home together.
+   ট্রেনিংয়ে হুবহু ছিল? False 
+
+temperature 0: সকালে মিনা স্কুলে গেল। সেখানে সে একটি নীল কলম পেল। একটু পরে করিমের সঙ্গে দেখা হলো। হঠাৎ মিনার কলমটি হারিয়ে গেল। করিম কলমটি খুঁজে আনল। মিনা বলল, ধন্যবাদ করিম! তারপর দুজনে একসঙ্গে বাড়ি ফিরল। 
+
+অচেনা শুরু: What is your name?. Soon Karim went went went home স্কুলে গেল। সেখানে সে একটি নীল কলম পেল। একটু পরে করিমের সঙ্গে দেখা হলো। হঠাৎ মিনার সঙ্গে দেখা হলো। হঠাৎ মিনার সঙ্গে দেখা হলো। হঠাৎ করিমের বইটি হারিয়ে গেল। করিম বইটি খুঁজে আনল। মিনা বলল, কী সুন্দর নীল বই! তারপর দুজনে একসঙ্গে বাড়ি ফিরল।

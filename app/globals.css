@@ -54,6 +54,8 @@ body {
 .lesson summary { cursor: pointer; font-weight: 600; }
 .lesson details p { margin: 0.6rem 0 0; }
 .lesson footer { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+.lesson .credit { margin: 1.25rem 0 0; text-align: center; }
+.credit span { color: #e0245e; }
 
 /* Pipeline diagram */
 .flow { margin-block: 1.75rem; }
@@ -90,6 +92,8 @@ body {
 .vsc-number { flex: 0 0 3.2rem; padding-right: 1.1rem; text-align: right; color: #858585; user-select: none; }
 .vsc-terminal { border-top: 1px solid #3c3c3c; padding: 0.5rem 1rem; }
 .vsc-terminal p { font-size: 0.72rem; color: #e7e7e7; }
+.vsc-editor pre.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+.vsc-session { padding: 0.8rem 1rem; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 .vsc-status { display: flex; justify-content: space-between; background: #007acc; color: #fff; font-size: 0.75rem; padding: 0.1rem 0.8rem; }
 .tok-comment { color: #6a9955; }
 .tok-string { color: #ce9178; }

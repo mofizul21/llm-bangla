@@ -1,0 +1,15 @@
+$ ollama create golpo -f Modelfile
+success
+
+$ ollama run golpo "সকালে মিনা"
+ স্কুলে গেল। চারদিকে তখন রোদ ছিল। সেখানে সে একটি নীল কলম পেল। একটু পরে তুলির সঙ্গে দেখা হলো। মিনা তুলিকে কলমটি দেখাল। তুলি বলল, কী সুন্দর নীল কলম! সেদিন মিনা খুব খুশি ছিল।
+
+$ ollama run golpo "One morning Mina"
+ went to the field. There Mina found a red ball. Soon Mina met Hasan. Mina showed the ball to Hasan. Hasan said, what a nice red ball! Mina was very happy that day.
+
+$ ollama run golpo "Once upon a time"
+ Karim went to the field. There Karim found a blue ball. Soon Karim met Raju. Karim showed the ball to Raju. Raju said, what a nice blue ball! Karim was very happy that day.
+
+$ ollama list
+NAME            ID              SIZE      MODIFIED
+golpo:latest    70973acc2098    3.7 MB    Less than a second ago

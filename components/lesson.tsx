@@ -25,6 +25,9 @@ export function Lesson({ href, lead, children }: { href: LessonHref; lead: React
           এটি একটি স্বতন্ত্র বাংলা নোট। বিষয়ের ক্রম ঠিক করতে AlgoMonster-এর{" "}
           <a href="https://algo.monster/courses/llm/llm_course_introduction">Build a (Tiny) LLM from Scratch</a>{" "}
           কোর্স অনুসরণ করা হয়েছে। এখানকার লেখা, ডায়াগ্রাম ও কোড নতুন করে তৈরি।
+          <p className="credit" lang="en">
+            Made with <span role="img" aria-label="love">♥</span> by <a href="https://mofizul.com">Mofizul</a>
+          </p>
         </footer>
       </article>
     </main>

@@ -48,6 +48,8 @@ export function VSCode({ lesson, file }: { lesson: string; file: string }) {
   const code = readFileSync(join(dir, file), "utf8").trimEnd();
   const output = readFileSync(join(dir, file.replace(/\.py$/, ".out.txt")), "utf8").trimEnd();
   const lines = highlight(code);
+  // Stories wrap; tables and arrays keep their columns and scroll.
+  const longOutput = output.split("\n").some((line) => line.length > 100);
 
   return (
     <figure className="vsc" aria-label={`${file} ফাইলের কোড`}>
@@ -85,13 +87,34 @@ export function VSCode({ lesson, file }: { lesson: string; file: string }) {
           </pre>
           <div className="vsc-terminal">
             <p>TERMINAL</p>
-            <pre tabIndex={0}><span className="tok-function">$</span> python {file}{"\n"}{output}</pre>
+            <pre tabIndex={0} className={longOutput ? "wrap" : undefined}><span className="tok-function">$</span> python {file}{"\n"}{output}</pre>
           </div>
         </div>
       </div>
       <div className="vsc-status" aria-hidden="true">
         <span>main</span><span>UTF-8 &nbsp; Python</span>
       </div>
+    </figure>
+  );
+}
+
+/** A plain terminal: `text` is shown as is; lines starting with "$ " are commands. `file` reads a saved session from content/. */
+export function Terminal({ title = "Terminal", text, file }: { title?: string; text?: string; file?: string }) {
+  const body = (text ?? readFileSync(join(process.cwd(), "content", file!), "utf8")).trimEnd();
+  const commands = body.split("\n").filter((line) => line.startsWith("$ ")).map((line) => line.slice(2));
+
+  return (
+    <figure className="vsc" aria-label={title}>
+      <div className="vsc-title">
+        <span className="vsc-dots" aria-hidden="true"><i /><i /><i /></span>
+        <span>{title}</span>
+        <CopyButton text={commands.length ? commands.join("\n") : body} />
+      </div>
+      <pre className="vsc-session" tabIndex={0}>
+        {body.split("\n").map((line, i) => (
+          <span key={i} className={line.startsWith("$ ") ? "tok-function" : undefined}>{line}{"\n"}</span>
+        ))}
+      </pre>
     </figure>
   );
 }

@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# files made by running content/my-model scripts
+/content/my-model/*.txt
+!/content/my-model/*.out.txt
+/content/my-model/tokenizer.json
+/content/my-model/model.pt
+/content/my-model/model.gguf
+/content/my-model/Modelfile
+__pycache__/

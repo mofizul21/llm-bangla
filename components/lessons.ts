@@ -1,4 +1,4 @@
-export const sections = ["কোর্স পরিচিতি", "মূল ধারণা", "লিনিয়ার অ্যালজেবরার ভিত্তি", "মডিউল ১: লেখা থেকে সংখ্যা", "মডিউল ২: পরের শব্দের অনুমান", "মডিউল ৩: অ্যাটেনশন", "মডিউল ৪: পুরো ট্রান্সফর্মার"] as const;
+export const sections = ["কোর্স পরিচিতি", "মূল ধারণা", "লিনিয়ার অ্যালজেবরার ভিত্তি", "মডিউল ১: লেখা থেকে সংখ্যা", "মডিউল ২: পরের শব্দের অনুমান", "মডিউল ৩: অ্যাটেনশন", "মডিউল ৪: পুরো ট্রান্সফর্মার", "মডিউল ৫: নিজের মডেল, Ollama-তে"] as const;
 
 export const lessons = [
   { href: "/", section: 0, title: "শূন্য থেকে একটি ছোট্ট LLM" },
@@ -45,6 +45,15 @@ export const lessons = [
   { href: "/lessons/autoregressive-generation", section: 6, title: "একটি করে শব্দ লিখে যাওয়া" },
   { href: "/lessons/complete-picture", section: 6, title: "পুরো ছবি: নিজের হাতে GPT" },
   { href: "/lessons/paper-to-practice", section: 6, title: "“Attention Is All You Need”: পেপার থেকে কোড" },
+  { href: "/lessons/module-5", section: 7, title: "মডিউল ৫: নিজের মডেল, Ollama-তে" },
+  { href: "/lessons/pytorch-basics", section: 7, title: "NumPy থেকে PyTorch" },
+  { href: "/lessons/training-data", section: 7, title: "ট্রেনিংয়ের ডেটা বানানো" },
+  { href: "/lessons/train-tokenizer", section: 7, title: "নিজের টোকেনাইজার" },
+  { href: "/lessons/gpt-in-pytorch", section: 7, title: "PyTorch-এ GPT" },
+  { href: "/lessons/training-loop", section: 7, title: "মডেলকে শেখানো" },
+  { href: "/lessons/generate-text", section: 7, title: "মডেল দিয়ে গল্প লেখা" },
+  { href: "/lessons/gguf-export", section: 7, title: "মডেলকে GGUF ফাইল বানানো" },
+  { href: "/lessons/run-in-ollama", section: 7, title: "Ollama-তে নিজের মডেল চালানো" },
 ] as const;
 
 export type LessonHref = (typeof lessons)[number]["href"];

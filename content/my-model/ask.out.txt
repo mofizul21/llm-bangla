@@ -1,0 +1,9 @@
+বিকেলে সুমি বাজারে গেল। সেখানে সে একটি হলুদ আম কিনল। একটু পরে তুলির সঙ্গে দেখা হলো। সুমি আমটি কেটে তুলিকে অর্ধেক দিল। তুলি বলল, আমটি খুব মিষ্টি! তারপর দুজনে একসঙ্গে বাড়ি ফিরল।
+   ইনপুট 3 টোকেন, লেখা 37 টোকেন
+
+One evening Raju went to the garden. There Raju saw a red flower. Soon Raju met Hasan. Raju showed the flower to Hasan. Hasan said, what a nice red flower! Raju was very happy that day.
+   ইনপুট 3 টোকেন, লেখা 41 টোকেন
+
+Karim went to the garden in the morning. There Karim saw a red flower. Soon Karim met Rina. Karim showed the flower to Rina. Rina said, what a nice red flower! Karim was very happy that day.
+   ইনপুট 5 টোকেন, লেখা 40 টোকেন
+

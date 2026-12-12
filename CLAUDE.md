@@ -30,6 +30,14 @@ https://algo.monster/courses/llm/llm_course_introduction
 3. Create `app/lessons/<slug>/page.tsx`, using an existing lesson as the pattern. Wrap `VSCode` in `<div className="wide">`.
 4. Run `npx eslint .` and `npx next build`, then check the page at desktop and mobile widths.
 
-## Progress: all 44 pages done
+## Progress: all 53 pages done
 
-Course intro, fundamentals (5), linear algebra (4), Module 1 (5), Module 2 (7), Module 3 (11), Module 4 (11).
+- 44 pages follow the AlgoMonster course: intro, fundamentals (5), linear algebra (4), Modules 1-4 (5, 7, 11, 11).
+- Module 5 (9) is our own addition. Course goal: the student trains a tiny story model (`golpo`, Bangla and English) and runs it in Ollama.
+
+## Module 5 scripts
+
+- `content/my-model/` is one project; run in order: `data.py`, `tokenizer.py`, `gpt.py`, `train.py`, `overfit.py`, `generate.py`, `export.py`, then `ollama create golpo -f Modelfile`, then `ask.py`. Needs `torch numpy tokenizers gguf`.
+- Changing any of them means rerunning everything after it and updating the numbers quoted in the lessons. `session.out.txt` is a saved real Ollama session.
+- The GPT-2 layout, the `bloom` pre-tokenizer name and `vocab` = tokenizer size are what make Ollama's output match PyTorch. After changes, compare both at temperature 0.
+- `Terminal` in `components/vscode.tsx` shows commands or a saved session.
