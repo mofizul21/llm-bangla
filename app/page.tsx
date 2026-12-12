@@ -1,69 +1,187 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import { Flow, Lesson, lessonTitle } from "@/components/lesson";
+import { VSCode } from "@/components/vscode";
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: lessonTitle("/"),
+};
+
+const pipeline = [
+  ["টোকেন", "লেখাকে ছোট ছোট টুকরায় ভাগ করে প্রতিটিকে একটি নম্বর দেওয়া হয়।"],
+  ["এমবেডিং ও পজিশন", "প্রতিটি নম্বর বদলে যায় একগুচ্ছ সংখ্যায়, যা শব্দের অর্থ বোঝায়। কোন শব্দ কত নম্বরে আছে, সেই তথ্যও যোগ হয়।"],
+  ["ট্রান্সফর্মার ব্লক", "অ্যাটেনশন আগের শব্দগুলো থেকে দরকারি তথ্য আনে, আর ফিড-ফরোয়ার্ড নেটওয়ার্ক সেই তথ্য প্রক্রিয়া করে। এই ব্লকটি পরপর অনেকবার বসানো থাকে।"],
+  ["স্কোর থেকে সম্ভাবনা", "জানা প্রতিটি শব্দ একটি স্কোর পায়। সফটম্যাক্স সেই স্কোরকে সম্ভাবনায় বদলায়।"],
+  ["একটি শব্দ বাছাই", "সম্ভাবনা দেখে একটি শব্দ নেওয়া হয়। শব্দটি লেখার শেষে জুড়ে দিয়ে পুরো প্রক্রিয়া আবার শুরু হয়।"],
+];
+
+export default function Page() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <Lesson
+      href="/"
+      lead={
+        <>
+          ফোনে &ldquo;কেমন&rdquo; লিখলে কীবোর্ড নিজেই &ldquo;আছো&rdquo; দেখায়। ChatGPT-র মূল কাজও এটাই:
+          এ পর্যন্ত যা লেখা হয়েছে তা দেখে পরের শব্দ অনুমান করা। পার্থক্য হলো, সে অনেক পেছন পর্যন্ত
+          দেখে এবং অনেক ভালো অনুমান করে।
+        </>
+      }
+    >
+        <p>
+          এই লেসনে আমরা দুটি ছোট প্রোগ্রাম দিয়ে সেই পার্থক্যটা নিজের চোখে দেখব। তারপর দেখব পুরো পথটা
+          কেমন, আর পথ শেষে আপনি কী কী পারবেন।
+        </p>
+
+        <h2>API ডাকতে পারলেই তো চলে, ভেতরটা জানব কেন?</h2>
+        <p>
+          যতক্ষণ সব ঠিকঠাক চলে, ততক্ষণ সত্যিই চলে। সমস্যা শুরু হয় যখন মডেল উল্টোপাল্টা কিছু করে।
+          তখন ভেতরের ধারণা না থাকলে আন্দাজে প্রম্পট বদলানো ছাড়া উপায় থাকে না। কয়েকটি পরিচিত সমস্যা আর
+          তার পেছনের কারণ দেখুন:
+        </p>
+        <div className="table-scroll">
+          <table>
+            <thead>
+              <tr><th>আপনি যা দেখেন</th><th>ভেতরে যা ঘটছে</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>আত্মবিশ্বাসের সঙ্গে ভুল তথ্য দেয় (হ্যালুসিনেশন)</td><td>মডেল মানানসই পরের শব্দ খোঁজে। কথাটা সত্যি কি না, তা যাচাই করার আলাদা ধাপ তার ভেতরে নেই।</td></tr>
+              <tr><td>একই প্রশ্নে বারবার আলাদা উত্তর</td><td>শব্দ বাছা হয় সম্ভাবনা থেকে। <code>temperature</code> ঠিক করে সেই বাছাই কতটা এলোমেলো হবে।</td></tr>
+              <tr><td>একই কথা ঘুরেফিরে লেখে</td><td>সবসময় সবচেয়ে সম্ভাব্য শব্দটি নিলে মডেল সহজেই একটি চক্রে আটকে যায়।</td></tr>
+              <tr><td>লম্বা চ্যাটের শুরুর কথা ভুলে যায়</td><td>মডেল একবারে নির্দিষ্ট সংখ্যক টোকেন দেখতে পারে। একে বলে কনটেক্সট লিমিট।</td></tr>
+              <tr><td>লম্বা উত্তর আসতে সময় লাগে</td><td>উত্তর তৈরি হয় একটি একটি করে টোকেনে, আর প্রতিটির জন্য পুরো মডেল চালাতে হয়।</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>শেখাটা কঠিন লাগে কেন?</h2>
+        <p>
+          আধুনিক LLM-এর ভিত্তি হলো <strong>ট্রান্সফর্মার</strong>। ২০১৭ সালে{" "}
+          <a href="https://arxiv.org/abs/1706.03762">&ldquo;Attention Is All You Need&rdquo;</a> নামের গবেষণাপত্রে
+          এটি প্রথম আসে। কিন্তু পেপারটি লেখা গবেষকদের জন্য। সেখানে একটি অচেনা শব্দের ব্যাখ্যায় আরও তিনটি
+          অচেনা শব্দ এসে পড়ে, তাই নতুন কেউ পড়তে গেলে হোঁচট খাওয়াই স্বাভাবিক।
+        </p>
+        <p>
+          নামগুলো সরিয়ে রাখলে ভেতরের কাজটা পাঁচটি ধাপে বলা যায়:
+        </p>
+        <Flow
+          steps={pipeline.map(([name, text], i) => ({ name, text, mark: i === 2 }))}
+          caption="GPT ধরনের মডেলে লেখা থেকে পরের শব্দ পর্যন্ত পথ। দাগ দেওয়া ধাপটি বারবার চলে।"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        <p>
+          এই পথের প্রতিটি ধাপ আমরা একে একে খুলে দেখব। নতুন শব্দ তখনই আসবে, যখন সেটি সত্যিই দরকার হবে।
+        </p>
+
+        <h2>প্রথম চেষ্টা: শুধু আগের শব্দটি দেখা</h2>
+        <p>
+          সবচেয়ে সহজ বুদ্ধি দিয়ে শুরু করি। চারটি বাক্য পড়ে গুনে রাখি, কোন শব্দের ঠিক পরে কোন শব্দ কতবার
+          এসেছে। অনুমানের সময় সেই হিসাবটাই কাজে লাগাই।
+        </p>
+        <div className="wide"><VSCode lesson="introduction" file="next_word.py" /></div>
+        <p>
+          &ldquo;চা&rdquo;-এর পরে &ldquo;খায়&rdquo; আসবে, এটা সে নিশ্চিতভাবে ধরেছে। কিন্তু &ldquo;মিনা&rdquo;-র পরে
+          কী? ৫০-৫০। বাক্যের শুরুতে &ldquo;সকালে&rdquo; নাকি &ldquo;রাতে&rdquo; ছিল, সেটা জানলেই উত্তর পাওয়া যেত।
+          অথচ এই প্রোগ্রাম শুধু ঠিক আগের শব্দটিই দেখে, তার আগের কিছু দেখে না।
+        </p>
+
+        <h2>দ্বিতীয় চেষ্টা: দরকারি শব্দে মনোযোগ</h2>
+        <p>
+          এবার মডেলকে আগের সব শব্দ দেখতে দিই, আর বলে দিই কোনটি কতটা প্রাসঙ্গিক। এটাই{" "}
+          <strong>অ্যাটেনশন</strong>-এর মূল ধারণা।
+        </p>
+        <div className="wide"><VSCode lesson="introduction" file="look_back.py" /></div>
+        <p>কোডে তিনটি জিনিস ঘটছে:</p>
+        <ul>
+          <li><code>attention</code> বলছে কোন শব্দে কতটা নজর দিতে হবে। &ldquo;সকালে&rdquo; পেয়েছে ০.৯৫, &ldquo;মিনা&rdquo; মাত্র ০.০৫।</li>
+          <li><code>attention @ votes</code> সেই অনুপাতে শব্দগুলোর ভোট মিশিয়ে দিচ্ছে। তাই সকালে চা আর রাতে দুধ এগিয়ে যাচ্ছে।</li>
+          <li><code>temperature</code> বাড়ালে ব্যবধান কমে। ৩.০-তে দুধের সম্ভাবনা ০.০২ থেকে বেড়ে ০.২২ হয়েছে, ফলে মাঝেমধ্যে অপ্রত্যাশিত শব্দও আসবে।</li>
+        </ul>
+        <p>
+          একটা কথা মনে রাখুন: এখানে সংখ্যাগুলো আমরা হাতে বসিয়েছি, আর হিসাবটাও অনেক সরল করা। আসল ট্রান্সফর্মারে
+          প্রাসঙ্গিকতা নির্ভর করে কোন শব্দ কোন শব্দকে দেখছে তার ওপর, আর সব সংখ্যা মডেল নিজে শেখে।
+        </p>
+
+        <h2>মডেল তাহলে শেখে কোথা থেকে?</h2>
+        <p>
+          ডেটা থেকে। কেউ মডেলকে নিয়ম লিখে দেয় না। সে উদাহরণ দেখে অনুমান করে, ভুল হলে ভেতরের সংখ্যাগুলো একটু
+          বদলায়, তারপর আবার চেষ্টা করে। উদাহরণের ধরনই ঠিক করে দেয় সে কী শিখবে:
+        </p>
+        <h3>দূরের শব্দের সম্পর্ক</h3>
+        <p>
+          &ldquo;সকালে মিনা চা খায়, রাতে মিনা দুধ খায়&rdquo;। এমন উদাহরণে ঠিক উত্তর পেতে হলে বাক্যের শুরুতে তাকাতেই হবে।
+          তাই মডেল পেছনে তাকাতে শেখে।
+        </p>
+        <h3>অপ্রয়োজনীয় তথ্য বাদ দেওয়া</h3>
+        <p>
+          মিনা আর রাজু দুজনেই সকালে চা খায়। নাম বদলালেও উত্তর বদলায় না, তাই এই প্রশ্নে নামকে গুরুত্ব না দিতে শেখে।
+        </p>
+        <h3>কোনটা বেশি স্বাভাবিক</h3>
+        <p>
+          ডেটায় &ldquo;মিনা আর রাজু&rdquo; বহুবার থাকলে এবং &ldquo;মিনা আর মিনা&rdquo; প্রায় না থাকলে, মডেল প্রথমটিকেই
+          বেশি সম্ভাবনা দেবে। সেটি নিয়ম বলে নয়, বেশি দেখেছে বলে।
+        </p>
+        <p>
+          বড় মডেলেও একই ঘটনা ঘটে, শুধু চারটি বাক্যের জায়গায় থাকে বিপুল পরিমাণ লেখা। ডেটায় ভুল বা পক্ষপাত থাকলে
+          মডেল সেটাও শিখে ফেলে।
+        </p>
+
+        <h2>আমরা কী বানাব, আর GPT-র সঙ্গে তার মিল কতটা?</h2>
+        <p>
+          লক্ষ্য হলো NumPy দিয়ে হাতে লেখা একটি খুদে ট্রান্সফর্মার, যেটি অল্প কয়েকটি শব্দ জানে এবং একটির পর একটি
+          শব্দ বসিয়ে বাক্য তৈরি করে। &ldquo;Large&rdquo; শব্দটা এখানে মানায় না ঠিকই, তবে ছোট বলেই প্রতিটি সংখ্যা
+          খুলে দেখা যায়।
+        </p>
+        <p>এর ভেতরে থাকবে GPT পরিবারের মডেলের মূল অংশগুলো:</p>
+        <ul>
+          <li><strong>মাল্টি-হেড অ্যাটেনশন:</strong> একসঙ্গে কয়েকটি দৃষ্টিকোণ থেকে আগের শব্দ দেখা।</li>
+          <li><strong>কজাল মাস্ক:</strong> সামনের শব্দ আড়াল করা, যাতে মডেল উত্তর আগেই দেখে না ফেলে।</li>
+          <li><strong>ফিড-ফরোয়ার্ড নেটওয়ার্ক ও GELU:</strong> সংগ্রহ করা তথ্য প্রক্রিয়া করা। GELU এখানে বাঁকানো একটি ফাংশন, যা মডেলকে জটিল সম্পর্ক ধরতে দেয়।</li>
+          <li><strong>লেয়ার নরমালাইজেশন:</strong> সংখ্যাগুলোকে সামলানোর মতো সীমায় রাখা।</li>
+          <li><strong>রেসিডুয়াল সংযোগ:</strong> আগের তথ্য ফেলে না দিয়ে তার সঙ্গে নতুন তথ্য যোগ করা।</li>
+        </ul>
+        <p>
+          বড় মডেলে স্তর, হেড আর শব্দভান্ডার অনেক বেশি, সঙ্গে থাকে নানা উন্নত কৌশল। কিন্তু মূল নকশাটা একই।
+        </p>
+
+        <h2>শেষ পর্যন্ত গেলে কী পারবেন?</h2>
+        <ul>
+          <li><strong>গবেষণাপত্র পড়তে:</strong> &ldquo;৫১২ ডাইমেনশন, ৮টি হেড&rdquo; দেখলে বুঝবেন, প্রতিটি হেড ৫১২ ÷ ৮ = ৬৪ ডাইমেনশন নিয়ে কাজ করে।</li>
+          <li><strong>সমস্যা ধরতে:</strong> উত্তর এলোমেলো হলে <code>temperature</code> বা <code>top-k</code> কোনটি বদলাবেন, তা কারণসহ জানবেন।</li>
+          <li><strong>মডেল বাছাই করতে:</strong> স্তর বাড়ালে ক্ষমতা বাড়তে পারে, কিন্তু গতি কমে। এমন লাভ-ক্ষতি হিসাব করে সিদ্ধান্ত নেবেন।</li>
+          <li><strong>ভালো সিস্টেম বানাতে:</strong> টোকেনের খরচ, প্রম্পটের গঠন আর কনটেক্সটের সীমা মাথায় রেখে ডিজাইন করবেন।</li>
+        </ul>
+
+        <h2>শুরু করতে কী জানা লাগবে?</h2>
+        <p>
+          পাইথনে ফাংশন, লুপ, লিস্ট আর ডিকশনারি ব্যবহার করতে পারলে এবং যোগ, গুণ ও গড় বুঝলে আপনি প্রস্তুত।
+          ওপরের <code>next_word.py</code> মোটামুটি পড়তে পারলেই যথেষ্ট।
+        </p>
+        <p>
+          লিনিয়ার অ্যালজেবরা, ক্যালকুলাস, পরিসংখ্যান, PyTorch বা নিউরাল নেটওয়ার্ক আগে থেকে জানতে হবে না। যেটুকু লাগবে,
+          পথেই শিখে নেব। কোড লিখব NumPy দিয়ে, কারণ তাতে প্রতিটি হিসাব চোখের সামনে থাকে। বাস্তবে বড় মডেল চলে
+          PyTorch বা JAX-এ, তবে ধারণাগুলো একই বলে পরে সেখানে যাওয়া সহজ হবে।
+        </p>
+
+        <h2>সামনের পথ</h2>
+        <ol>
+          <li><strong>লেখা থেকে সংখ্যা:</strong> টোকেন, এমবেডিং, আর দুটি শব্দের অর্থ কতটা কাছাকাছি তা মাপার উপায়।</li>
+          <li><strong>পরের শব্দ অনুমান:</strong> ম্যাট্রিক্স গুণ ও সফটম্যাক্স দিয়ে একটি সরল অনুমানকারী। এটি এখনো প্রসঙ্গ বুঝবে না।</li>
+          <li><strong>অ্যাটেনশন:</strong> শব্দেরা কীভাবে একে অন্যের দিকে তাকায়। আজকের দ্বিতীয় প্রোগ্রামের পূর্ণাঙ্গ রূপ।</li>
+          <li><strong>পুরো ট্রান্সফর্মার:</strong> সব অংশ জুড়ে মডেল দিয়ে লেখা তৈরি করা।</li>
+          <li><strong>ট্রেনিং:</strong> ভুল মাপা, সেই ভুল থেকে সংখ্যা ঠিক করা, আর কেন ট্রেনিংয়ে এত খরচ কিন্তু একবার ব্যবহারে তুলনায় অনেক কম।</li>
+        </ol>
+
+        <h2>নিজেকে যাচাই করুন</h2>
+        <details>
+          <summary>next_word.py কেন &ldquo;মিনা&rdquo;-র পরে চা আর দুধের মধ্যে বাছতে পারেনি?</summary>
+          <p>সে শুধু ঠিক আগের শব্দটি দেখে। চা না দুধ, তা ঠিক করে &ldquo;সকালে&rdquo; বা &ldquo;রাতে&rdquo;, যা আরও এক শব্দ পেছনে।</p>
+        </details>
+        <details>
+          <summary>look_back.py-তে &ldquo;মিনা&rdquo;-র প্রাসঙ্গিকতাও ৩.০ করে দিলে কী হবে?</summary>
+          <p>মনোযোগ দুই শব্দে সমান ভাগ হবে, ০.৫ করে। &ldquo;মিনা&rdquo; কোনো পক্ষে ভোট দেয় না, তাই চায়ের স্কোর কমে ২ হবে আর সম্ভাবনা ০.৯৮ থেকে নেমে প্রায় ০.৮৮ হবে।</p>
+        </details>
+
+        <p style={{ marginTop: "2rem" }}>
+          পরের লেসনে দেখব LLM আসলে কী, আর সে কী পারে ও কী পারে না।
+        </p>
+    </Lesson>
   );
 }

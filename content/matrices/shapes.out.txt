@@ -1,0 +1,13 @@
+আকার (সারি, কলাম) (4, 3)
+দ্বিতীয় শব্দ      [0.  1.  0.2]
+সব শব্দের আকার    [0.3 0.2 0.  0.1]
+এক ঘর [0, 2]      0.3
+
+ (6,) -> (2, 3) -> (3, 2)
+ট্রান্সপোজ (3, 4)
+
+ (3,) (1, 3) (3, 1)
+
+(4, 3) @ (4, 2) ত্রুটি:
+ matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 4 is different from 3)
+(4, 3) @ (3, 2) = (4, 2)
