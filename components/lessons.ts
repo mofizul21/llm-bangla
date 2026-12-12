@@ -1,4 +1,4 @@
-export const sections = ["কোর্স পরিচিতি", "মূল ধারণা", "লিনিয়ার অ্যালজেবরার ভিত্তি", "মডিউল ১: লেখা থেকে সংখ্যা", "মডিউল ২: পরের শব্দের অনুমান", "মডিউল ৩: অ্যাটেনশন"] as const;
+export const sections = ["কোর্স পরিচিতি", "মূল ধারণা", "লিনিয়ার অ্যালজেবরার ভিত্তি", "মডিউল ১: লেখা থেকে সংখ্যা", "মডিউল ২: পরের শব্দের অনুমান", "মডিউল ৩: অ্যাটেনশন", "মডিউল ৪: পুরো ট্রান্সফর্মার"] as const;
 
 export const lessons = [
   { href: "/", section: 0, title: "শূন্য থেকে একটি ছোট্ট LLM" },
@@ -34,6 +34,17 @@ export const lessons = [
   { href: "/lessons/multi-head", section: 5, title: "মাল্টি-হেড অ্যাটেনশন" },
   { href: "/lessons/positional-encoding", section: 5, title: "পজিশনাল এনকোডিং: শব্দের ক্রম" },
   { href: "/lessons/context-predictor", section: 5, title: "প্রসঙ্গ বোঝে এমন মডেল" },
+  { href: "/lessons/module-4", section: 6, title: "মডিউল ৪: পুরো ট্রান্সফর্মার" },
+  { href: "/lessons/layer-normalization", section: 6, title: "লেয়ার নরমালাইজেশন" },
+  { href: "/lessons/residual-connections", section: 6, title: "রেসিডুয়াল সংযোগ" },
+  { href: "/lessons/assembling-model", section: 6, title: "মডেল জোড়া লাগানো" },
+  { href: "/lessons/attention-not-enough", section: 6, title: "শুধু অ্যাটেনশন যথেষ্ট নয় কেন" },
+  { href: "/lessons/activation-functions", section: 6, title: "অ্যাক্টিভেশন ফাংশন" },
+  { href: "/lessons/feed-forward", section: 6, title: "ফিড-ফরোয়ার্ড নেটওয়ার্ক" },
+  { href: "/lessons/sampling", section: 6, title: "স্যাম্পলিং: সম্ভাবনা থেকে শব্দ" },
+  { href: "/lessons/autoregressive-generation", section: 6, title: "একটি করে শব্দ লিখে যাওয়া" },
+  { href: "/lessons/complete-picture", section: 6, title: "পুরো ছবি: নিজের হাতে GPT" },
+  { href: "/lessons/paper-to-practice", section: 6, title: "“Attention Is All You Need”: পেপার থেকে কোড" },
 ] as const;
 
 export type LessonHref = (typeof lessons)[number]["href"];

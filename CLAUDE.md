@@ -30,10 +30,6 @@ https://algo.monster/courses/llm/llm_course_introduction
 3. Create `app/lessons/<slug>/page.tsx`, using an existing lesson as the pattern. Wrap `VSCode` in `<div className="wide">`.
 4. Run `npx eslint .` and `npx next build`, then check the page at desktop and mobile widths.
 
-## Progress: 33 of 44 pages
+## Progress: all 44 pages done
 
-Done: course intro, fundamentals (5), linear algebra (4), Module 1 (5), Module 2 (7), Module 3 (11).
-
-Remaining, in order:
-
-- Module 4 (11): introduction; layer normalization; residual connections; assembling the model; why attention alone isn't enough; activation functions; feed-forward networks; sampling strategies; autoregressive generation; the complete picture; "Attention Is All You Need" paper to practice
+Course intro, fundamentals (5), linear algebra (4), Module 1 (5), Module 2 (7), Module 3 (11), Module 4 (11).
