@@ -1,4 +1,4 @@
-export const sections = ["কোর্স পরিচিতি", "মূল ধারণা", "লিনিয়ার অ্যালজেবরার ভিত্তি", "মডিউল ১: লেখা থেকে সংখ্যা", "মডিউল ২: পরের শব্দের অনুমান"] as const;
+export const sections = ["কোর্স পরিচিতি", "মূল ধারণা", "লিনিয়ার অ্যালজেবরার ভিত্তি", "মডিউল ১: লেখা থেকে সংখ্যা", "মডিউল ২: পরের শব্দের অনুমান", "মডিউল ৩: অ্যাটেনশন"] as const;
 
 export const lessons = [
   { href: "/", section: 0, title: "শূন্য থেকে একটি ছোট্ট LLM" },
@@ -23,6 +23,17 @@ export const lessons = [
   { href: "/lessons/embeddings-to-logits", section: 4, title: "এমবেডিং থেকে স্কোর (logits)" },
   { href: "/lessons/softmax", section: 4, title: "সফটম্যাক্স: স্কোর থেকে সম্ভাবনা" },
   { href: "/lessons/next-word-predictor", section: 4, title: "নিজের হাতে পরের শব্দের মডেল" },
+  { href: "/lessons/module-3", section: 5, title: "মডিউল ৩: অ্যাটেনশন" },
+  { href: "/lessons/weighted-context", section: 5, title: "প্রসঙ্গ মেশানো: গড় থেকে ওজন" },
+  { href: "/lessons/query-key", section: 5, title: "Query আর Key: কে কাকে খোঁজে" },
+  { href: "/lessons/qk-matrices", section: 5, title: "Q ও K ম্যাট্রিক্স: সব শব্দ একসঙ্গে" },
+  { href: "/lessons/attention-dimensions", section: 5, title: "অ্যাটেনশনের আকার" },
+  { href: "/lessons/scores-to-weights", section: 5, title: "স্কোর থেকে ওজন: স্কেল ও মাস্ক" },
+  { href: "/lessons/values", section: 5, title: "Value: আসলে কী মেশানো হয়" },
+  { href: "/lessons/attention-head", section: 5, title: "একটি অ্যাটেনশন হেড, শুরু থেকে শেষ" },
+  { href: "/lessons/multi-head", section: 5, title: "মাল্টি-হেড অ্যাটেনশন" },
+  { href: "/lessons/positional-encoding", section: 5, title: "পজিশনাল এনকোডিং: শব্দের ক্রম" },
+  { href: "/lessons/context-predictor", section: 5, title: "প্রসঙ্গ বোঝে এমন মডেল" },
 ] as const;
 
 export type LessonHref = (typeof lessons)[number]["href"];
