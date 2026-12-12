@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/values";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "লাইব্রেরিতে লেবেল দেখে বইটি পেলেন। এবার কি লেবেলটাই পড়বেন? না, খুলবেন ভেতরের পাতা। অ্যাটেনশনে key হলো লেবেল, আর ভেতরের পাতার নাম value।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="লাইব্রেরিতে লেবেল দেখে বইটি পেলেন। এবার কি লেবেলটাই পড়বেন? না, খুলবেন ভেতরের পাতা। অ্যাটেনশনে key হলো লেবেল, আর ভেতরের পাতার নাম value।"
+      lead={lead}
     >
       <h2>ওজন আছে, মেশাব কী?</h2>
       <p>

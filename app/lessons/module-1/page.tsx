@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/module-1";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "মডেল যা কিছু করে, সবই সংখ্যার হিসাব। অথচ আমরা তাকে দিই লেখা। এই মডিউল সেই ফাঁকটুকু পূরণ করে: লেখা কীভাবে সংখ্যা হয়, আর সেই সংখ্যায় অর্থ কীভাবে ধরা থাকে।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="মডেল যা কিছু করে, সবই সংখ্যার হিসাব। অথচ আমরা তাকে দিই লেখা। এই মডিউল সেই ফাঁকটুকু পূরণ করে: লেখা কীভাবে সংখ্যা হয়, আর সেই সংখ্যায় অর্থ কীভাবে ধরা থাকে।"
+      lead={lead}
     >
       <h2>এই মডিউলের জায়গা</h2>
       <p>

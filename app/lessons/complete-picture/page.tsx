@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/complete-picture";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "এবার সব একসঙ্গে। নিচে একটি পুরো GPT: মাল্টি-হেড অ্যাটেনশন, ফিড-ফরোয়ার্ড, নর্ম, রেসিডুয়াল, ব্যাকপ্রোপাগেশন, আর লেখা তৈরির লুপ। লাইব্রেরি শুধু NumPy। শেষে তাকে এমন প্রশ্ন করব, যার উত্তর সে কখনো দেখেনি।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="এবার সব একসঙ্গে। নিচে একটি পুরো GPT: মাল্টি-হেড অ্যাটেনশন, ফিড-ফরোয়ার্ড, নর্ম, রেসিডুয়াল, ব্যাকপ্রোপাগেশন, আর লেখা তৈরির লুপ। লাইব্রেরি শুধু NumPy। শেষে তাকে এমন প্রশ্ন করব, যার উত্তর সে কখনো দেখেনি।"
+      lead={lead}
     >
       <h2>মানচিত্র</h2>
       <Flow

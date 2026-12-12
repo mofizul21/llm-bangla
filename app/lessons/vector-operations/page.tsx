@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/vector-operations";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "ট্রান্সফর্মারের প্রায় পুরো হিসাব তিনটি সরল কাজে গড়া: দুটি ভেক্টর যোগ করা, একটি ভেক্টরকে একটি সংখ্যা দিয়ে গুণ করা, আর দুটি ভেক্টরের মিল মাপা। একটি উত্তর তৈরিতে এগুলো চলে কোটি কোটি বার।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="ট্রান্সফর্মারের প্রায় পুরো হিসাব তিনটি সরল কাজে গড়া: দুটি ভেক্টর যোগ করা, একটি ভেক্টরকে একটি সংখ্যা দিয়ে গুণ করা, আর দুটি ভেক্টরের মিল মাপা। একটি উত্তর তৈরিতে এগুলো চলে কোটি কোটি বার।"
+      lead={lead}
     >
       <h2>পুরো কোড আগে দেখে নিন</h2>
       <p>তারপর একটি একটি করে ব্যাখ্যা করছি। চারটি শব্দের ভেক্টর আগের লেসনের মতোই।</p>

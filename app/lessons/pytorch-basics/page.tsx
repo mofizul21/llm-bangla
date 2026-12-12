@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/pytorch-basics";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "মডিউল ৪-এ ঢাল বের করতে আমরা ১০০ লাইনের বেশি লিখেছিলাম। PyTorch সেই কাজ করে দেয় এক লাইনে। বাকি প্রায় সবকিছু আপনার চেনা NumPy-র মতোই।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="মডিউল ৪-এ ঢাল বের করতে আমরা ১০০ লাইনের বেশি লিখেছিলাম। PyTorch সেই কাজ করে দেয় এক লাইনে। বাকি প্রায় সবকিছু আপনার চেনা NumPy-র মতোই।"
+      lead={lead}
     >
       <h2>চারটি জিনিস জানলেই চলবে</h2>
       <div className="wide"><VSCode lesson="pytorch-basics" file="basics.py" /></div>

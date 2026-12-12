@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/qk-matrices";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "একটি শব্দের query আর কয়েকটি key আমরা হাতে লিখেছিলাম। হাজার হাজার শব্দের জন্য তা লেখা অসম্ভব। তাই q আর k লেখার বদলে আমরা শিখব সেগুলো বানানোর যন্ত্র।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="একটি শব্দের query আর কয়েকটি key আমরা হাতে লিখেছিলাম। হাজার হাজার শব্দের জন্য তা লেখা অসম্ভব। তাই q আর k লেখার বদলে আমরা শিখব সেগুলো বানানোর যন্ত্র।"
+      lead={lead}
     >
       <h2>এক যন্ত্র, সব শব্দ</h2>
       <p>

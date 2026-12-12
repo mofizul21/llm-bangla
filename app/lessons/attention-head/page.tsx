@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/attention-head";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "আলাদা আলাদা করে সব অংশ দেখা হলো। এবার এক ফাংশনে জুড়ে একটি বাক্য চালাব, আর প্রতিটি ধাপে সংখ্যাগুলো মেলাব। শেষে পেপারের বিখ্যাত সূত্রটিও আর অচেনা লাগবে না।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="আলাদা আলাদা করে সব অংশ দেখা হলো। এবার এক ফাংশনে জুড়ে একটি বাক্য চালাব, আর প্রতিটি ধাপে সংখ্যাগুলো মেলাব। শেষে পেপারের বিখ্যাত সূত্রটিও আর অচেনা লাগবে না।"
+      lead={lead}
     >
       <h2>পাঁচ ধাপ, এক ফাংশন</h2>
       <div className="wide"><VSCode lesson="attention-head" file="head.py" /></div>

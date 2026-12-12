@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/next-word-predictor";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "এমবেডিং টেবিল, আউটপুট ম্যাট্রিক্স, সফটম্যাক্স: সব অংশ হাতে আছে। এবার জুড়ে একটি মডেল বানাই, শেখাই, তারপর খুঁজে দেখি ঠিক কোথায় সে আটকে যায়।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="এমবেডিং টেবিল, আউটপুট ম্যাট্রিক্স, সফটম্যাক্স: সব অংশ হাতে আছে। এবার জুড়ে একটি মডেল বানাই, শেখাই, তারপর খুঁজে দেখি ঠিক কোথায় সে আটকে যায়।"
+      lead={lead}
     >
       <h2>পুরো মডেল, এক ক্লাসে</h2>
       <div className="wide"><VSCode lesson="next-word-predictor" file="predictor.py" /></div>

@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/module-3";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "মডিউল ২-এর মডেল “সকালে মিনা” আর “রাতে মিনা”-র পার্থক্য ধরতে পারেনি, কারণ সে শুধু শেষ শব্দটি দেখে। এই মডিউলে শব্দগুলো প্রথমবার একে অন্যের দিকে তাকাবে। এই তাকানোর নামই অ্যাটেনশন।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="মডিউল ২-এর মডেল “সকালে মিনা” আর “রাতে মিনা”-র পার্থক্য ধরতে পারেনি, কারণ সে শুধু শেষ শব্দটি দেখে। এই মডিউলে শব্দগুলো প্রথমবার একে অন্যের দিকে তাকাবে। এই তাকানোর নামই অ্যাটেনশন।"
+      lead={lead}
     >
       <h2>এই মডিউলের জায়গা</h2>
       <p>

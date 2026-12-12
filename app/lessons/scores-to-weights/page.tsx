@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/scores-to-weights";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "রাজু সকালে-কে দিয়েছে ৪, বাকিদের ০। কিন্তু তথ্য মেশাতে লাগে ভাগ, যার যোগফল ১। সফটম্যাক্স সেটি করে দেয়। তার আগে দুটি ছোট কাজ আছে, যা বাদ দিলে মডেল হয় শিখতেই পারে না, নয়তো নকল করে।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="রাজু সকালে-কে দিয়েছে ৪, বাকিদের ০। কিন্তু তথ্য মেশাতে লাগে ভাগ, যার যোগফল ১। সফটম্যাক্স সেটি করে দেয়। তার আগে দুটি ছোট কাজ আছে, যা বাদ দিলে মডেল হয় শিখতেই পারে না, নয়তো নকল করে।"
+      lead={lead}
     >
       <h2>তিন ধাপ</h2>
       <Flow

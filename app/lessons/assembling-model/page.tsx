@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/assembling-model";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "সব টুকরো টেবিলে সাজানো: টেবিল, পজিশন, মাল্টি-হেড অ্যাটেনশন, নর্ম, রেসিডুয়াল। এবার জুড়ে দিই। জোড়ার লাইনটি এত ছোট যে দেখে অবাক হবেন।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="সব টুকরো টেবিলে সাজানো: টেবিল, পজিশন, মাল্টি-হেড অ্যাটেনশন, নর্ম, রেসিডুয়াল। এবার জুড়ে দিই। জোড়ার লাইনটি এত ছোট যে দেখে অবাক হবেন।"
+      lead={lead}
     >
       <h2>পুরো পথ</h2>
       <Flow

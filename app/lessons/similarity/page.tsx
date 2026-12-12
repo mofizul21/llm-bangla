@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/similarity";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "শব্দ এখন ভেক্টর। কিন্তু দুটি ভেক্টর কতটা কাছাকাছি, তা মাপার উপায় একাধিক, আর সব উপায় একই উত্তর দেয় না।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="শব্দ এখন ভেক্টর। কিন্তু দুটি ভেক্টর কতটা কাছাকাছি, তা মাপার উপায় একাধিক, আর সব উপায় একই উত্তর দেয় না।"
+      lead={lead}
     >
       <h2>তিনটি মাপকাঠি, দুটি জোড়া</h2>
       <p>

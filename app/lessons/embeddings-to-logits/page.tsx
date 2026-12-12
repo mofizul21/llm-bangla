@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/embeddings-to-logits";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "গানের প্রতিযোগিতায় বিচারকেরা আগে নম্বর দেন, বিজয়ী ঠিক হয় পরে। মডেলও শব্দ বাছার আগে জানা প্রতিটি শব্দকে একটি নম্বর দেয়। সেই কাঁচা নম্বরের নাম logit।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="গানের প্রতিযোগিতায় বিচারকেরা আগে নম্বর দেন, বিজয়ী ঠিক হয় পরে। মডেলও শব্দ বাছার আগে জানা প্রতিটি শব্দকে একটি নম্বর দেয়। সেই কাঁচা নম্বরের নাম logit।"
+      lead={lead}
     >
       <h2>এক লাইনের স্তর</h2>
       <p><code>logits = X @ W + b</code></p>

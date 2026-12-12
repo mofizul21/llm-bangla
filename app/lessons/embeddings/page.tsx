@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/embeddings";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "টোকেন আইডি শুধু একটি ক্রমিক নম্বর, রোল নম্বরের মতো। রোল ১২ আর ১৩ পাশাপাশি বসলেও তাদের স্বভাব মেলে না। অর্থ ধরতে প্রতিটি আইডির দরকার একটি ভেক্টর।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="টোকেন আইডি শুধু একটি ক্রমিক নম্বর, রোল নম্বরের মতো। রোল ১২ আর ১৩ পাশাপাশি বসলেও তাদের স্বভাব মেলে না। অর্থ ধরতে প্রতিটি আইডির দরকার একটি ভেক্টর।"
+      lead={lead}
     >
       <h2>এমবেডিং কী?</h2>
       <p>

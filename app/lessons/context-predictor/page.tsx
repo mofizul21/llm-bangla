@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/context-predictor";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "মডিউল ২-এর মডেল আটকে গিয়েছিল চা আর দুধের ৫০-৫০-তে। এবার তার মাঝখানে একটি অ্যাটেনশন হেড বসাব, একই চারটি বাক্য শেখাব, আর দেখব সে নিজে পেছনে তাকাতে শেখে কি না।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="মডিউল ২-এর মডেল আটকে গিয়েছিল চা আর দুধের ৫০-৫০-তে। এবার তার মাঝখানে একটি অ্যাটেনশন হেড বসাব, একই চারটি বাক্য শেখাব, আর দেখব সে নিজে পেছনে তাকাতে শেখে কি না।"
+      lead={lead}
     >
       <h2>নতুন মডেল</h2>
       <Flow

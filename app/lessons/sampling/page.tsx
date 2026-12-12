@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/sampling";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "একই প্রশ্ন দুবার করলে ChatGPT দুরকম উত্তর দেয়। মডেল কি তবে মত বদলায়? না। একই লেখায় সে মোটামুটি একই সম্ভাবনার তালিকা দেয়। ভিন্নতা আসে সেই তালিকা থেকে শব্দ বাছার সময়।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="একই প্রশ্ন দুবার করলে ChatGPT দুরকম উত্তর দেয়। মডেল কি তবে মত বদলায়? না। একই লেখায় সে মোটামুটি একই সম্ভাবনার তালিকা দেয়। ভিন্নতা আসে সেই তালিকা থেকে শব্দ বাছার সময়।"
+      lead={lead}
     >
       <h2>মডেল শব্দ দেয় না, সম্ভাবনা দেয়</h2>
       <p>

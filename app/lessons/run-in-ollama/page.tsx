@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { Terminal, VSCode } from "@/components/vscode";
 
 const href = "/lessons/run-in-ollama";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "শেষ ধাপ। দুটি কমান্ড, আর আপনার নিজের হাতে বানানো মডেল চলবে সেই একই প্রোগ্রামে, যেখানে মানুষ Llama বা Gemma চালায়।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="শেষ ধাপ। দুটি কমান্ড, আর আপনার নিজের হাতে বানানো মডেল চলবে সেই একই প্রোগ্রামে, যেখানে মানুষ Llama বা Gemma চালায়।"
+      lead={lead}
     >
       <h2>আগে দেখে নিন</h2>
       <p>

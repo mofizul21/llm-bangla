@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/training-loop";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "সব তৈরি। এবার মডেলকে গল্প পড়াব, ২,০০০ ধাপ। সঙ্গে নজর রাখব একটি প্রশ্নে: সে কি শিখছে, নাকি মুখস্থ করছে?";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="সব তৈরি। এবার মডেলকে গল্প পড়াব, ২,০০০ ধাপ। সঙ্গে নজর রাখব একটি প্রশ্নে: সে কি শিখছে, নাকি মুখস্থ করছে?"
+      lead={lead}
     >
       <h2>ট্রেনিং</h2>
       <div className="wide"><VSCode lesson="my-model" file="train.py" /></div>

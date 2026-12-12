@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/weighted-context";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "বন্ধুরা মিলে কোথায় খাবেন ঠিক করছেন। সবার মত সমান ধরলে যে এলাকাটা চেনে আর যে কোনোদিন আসেনি, দুজনের কথার দাম এক হয়ে যায়। শব্দের বেলাতেও সবাইকে সমান গুরুত্ব দিলে একই গোলমাল হয়।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="বন্ধুরা মিলে কোথায় খাবেন ঠিক করছেন। সবার মত সমান ধরলে যে এলাকাটা চেনে আর যে কোনোদিন আসেনি, দুজনের কথার দাম এক হয়ে যায়। শব্দের বেলাতেও সবাইকে সমান গুরুত্ব দিলে একই গোলমাল হয়।"
+      lead={lead}
     >
       <h2>প্রথম চেষ্টা: সবার গড়</h2>
       <p>

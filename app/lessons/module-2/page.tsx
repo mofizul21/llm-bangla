@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/module-2";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "মডিউল ১ শেষে আমাদের হাতে আছে শব্দের ভেক্টর। ভেক্টর অর্থ ধরে রাখে, কিন্তু নিজে কিছু বলে না। এই মডিউলে সেই ভেক্টর থেকে প্রথমবার একটি উত্তর বের করব: পরের শব্দ কী?";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="মডিউল ১ শেষে আমাদের হাতে আছে শব্দের ভেক্টর। ভেক্টর অর্থ ধরে রাখে, কিন্তু নিজে কিছু বলে না। এই মডিউলে সেই ভেক্টর থেকে প্রথমবার একটি উত্তর বের করব: পরের শব্দ কী?"
+      lead={lead}
     >
       <h2>এই মডিউলের জায়গা</h2>
       <p>

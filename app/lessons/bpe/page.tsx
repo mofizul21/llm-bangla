@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/bpe";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "অক্ষরে কাটলে লেখা অনেক লম্বা হয়, শব্দে কাটলে অচেনা শব্দ আসে। মাঝামাঝি পথ হলো শব্দের টুকরা। কোন টুকরা রাখা হবে, তা ঠিক হয় ডেটা দেখে।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="অক্ষরে কাটলে লেখা অনেক লম্বা হয়, শব্দে কাটলে অচেনা শব্দ আসে। মাঝামাঝি পথ হলো শব্দের টুকরা। কোন টুকরা রাখা হবে, তা ঠিক হয় ডেটা দেখে।"
+      lead={lead}
     >
       <h2>মাঝামাঝি পথ</h2>
       <p>

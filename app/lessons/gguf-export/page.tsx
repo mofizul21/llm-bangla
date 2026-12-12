@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { Terminal, VSCode } from "@/components/vscode";
 
 const href = "/lessons/gguf-export";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "আপনার মডেল এখন model.pt ফাইলে, যা বুঝতে আমাদের পাইথন কোড লাগে। Ollama আমাদের কোড চেনে না। সে চায় এক ফাইলে সবকিছু, নির্দিষ্ট নিয়মে সাজানো। সেই ফাইলের নাম GGUF।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="আপনার মডেল এখন model.pt ফাইলে, যা বুঝতে আমাদের পাইথন কোড লাগে। Ollama আমাদের কোড চেনে না। সে চায় এক ফাইলে সবকিছু, নির্দিষ্ট নিয়মে সাজানো। সেই ফাইলের নাম GGUF।"
+      lead={lead}
     >
       <h2>GGUF-এর ভেতরে কী থাকে?</h2>
       <Flow

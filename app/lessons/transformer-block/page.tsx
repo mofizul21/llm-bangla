@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/transformer-block";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "আগের লেসনে ব্লকটি ফাঁকা রেখেছিলাম। এবার ভেতরটা ভরব। কাজ মূলত দুটি: আগে অন্য শব্দের কাছ থেকে খবর নেওয়া, তারপর নিজে বসে ভাবা।";
+export const metadata = lessonMetadata(href, lead);
 
 const steps = [
   { name: "লেয়ার নর্ম", text: "সংখ্যাগুলোর মাপ সমান করে নেওয়া" },
@@ -18,7 +18,7 @@ export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="আগের লেসনে ব্লকটি ফাঁকা রেখেছিলাম। এবার ভেতরটা ভরব। কাজ মূলত দুটি: আগে অন্য শব্দের কাছ থেকে খবর নেওয়া, তারপর নিজে বসে ভাবা।"
+      lead={lead}
     >
       <h2>ব্লকের ছয়টি ধাপ</h2>
       <Flow

@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/positional-encoding";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "“বাঘ মানুষ খায়” আর “মানুষ বাঘ খায়”। একই তিনটি শব্দ, অথচ একটি দুর্ঘটনার খবর, অন্যটি অবিশ্বাস্য। আমাদের অ্যাটেনশন হেড কিন্তু দুটোকে হুবহু এক ভাবে।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="“বাঘ মানুষ খায়” আর “মানুষ বাঘ খায়”। একই তিনটি শব্দ, অথচ একটি দুর্ঘটনার খবর, অন্যটি অবিশ্বাস্য। আমাদের অ্যাটেনশন হেড কিন্তু দুটোকে হুবহু এক ভাবে।"
+      lead={lead}
     >
       <h2>অ্যাটেনশন ক্রম দেখে না</h2>
       <div className="wide"><VSCode lesson="positional-encoding" file="order.py" /></div>

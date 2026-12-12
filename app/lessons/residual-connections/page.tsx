@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/residual-connections";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "কানে কানে কথা বলার খেলায় ২৪ জনের পরে প্রথম কথাটির কিছুই থাকে না। কিন্তু সবার হাতে যদি মূল চিরকুটটি থাকে, আর প্রত্যেকে তাতে শুধু একটি করে মন্তব্য জোড়ে? রেসিডুয়াল সংযোগ ঠিক তাই করে।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="কানে কানে কথা বলার খেলায় ২৪ জনের পরে প্রথম কথাটির কিছুই থাকে না। কিন্তু সবার হাতে যদি মূল চিরকুটটি থাকে, আর প্রত্যেকে তাতে শুধু একটি করে মন্তব্য জোড়ে? রেসিডুয়াল সংযোগ ঠিক তাই করে।"
+      lead={lead}
     >
       <h2>এক চিহ্নের বদল</h2>
       <Table

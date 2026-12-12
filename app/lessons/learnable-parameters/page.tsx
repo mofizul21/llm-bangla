@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/learnable-parameters";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "রিকশায় উঠে আপনি দূরত্ব শুনেই মোটামুটি ভাড়া বলে দিতে পারেন। কেউ আপনাকে সূত্র শেখায়নি, কয়েকবার চড়ে আন্দাজটা তৈরি হয়েছে। নিউরাল নেটওয়ার্কও ঠিক এভাবেই শেখে।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="রিকশায় উঠে আপনি দূরত্ব শুনেই মোটামুটি ভাড়া বলে দিতে পারেন। কেউ আপনাকে সূত্র শেখায়নি, কয়েকবার চড়ে আন্দাজটা তৈরি হয়েছে। নিউরাল নেটওয়ার্কও ঠিক এভাবেই শেখে।"
+      lead={lead}
     >
       <h2>নিউরাল নেটওয়ার্ক আসলে কী?</h2>
       <p>

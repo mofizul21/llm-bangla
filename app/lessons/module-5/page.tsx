@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Table, lessonMetadata } from "@/components/lesson";
 import { Terminal } from "@/components/vscode";
 
 const href = "/lessons/module-5";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "এতদিন মডেলকে টুকরো টুকরো করে দেখেছি। এবার নিজের একটি মডেল বানাব: ডেটা তৈরি থেকে ট্রেনিং, আর শেষে Llama-র মতো মডেল যেভাবে চালান, ঠিক সেভাবে Ollama-তে চালাব।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="এতদিন মডেলকে টুকরো টুকরো করে দেখেছি। এবার নিজের একটি মডেল বানাব: ডেটা তৈরি থেকে ট্রেনিং, আর শেষে Llama-র মতো মডেল যেভাবে চালান, ঠিক সেভাবে Ollama-তে চালাব।"
+      lead={lead}
     >
       <h2>শেষে কী পাবেন?</h2>
       <p>একটি ছোট মডেল, নাম <code>golpo</code>। গল্পের শুরুটা দিলে সে বাকিটা লেখে। শুরু বাংলায় হলে বাংলায়, ইংরেজিতে হলে ইংরেজিতে। নিচের লেখাটি সত্যিই এই মডিউলের মডেলের:</p>

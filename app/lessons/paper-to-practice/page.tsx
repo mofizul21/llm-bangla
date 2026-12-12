@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/paper-to-practice";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "২০১৭ সালে আটজন গবেষক একটি পেপার লেখেন: “Attention Is All You Need”। কোর্সের শুরুতে সেটি খুললে হয়তো প্রথম পাতাতেই থামতেন। এখন এর প্রায় প্রতিটি অংশ আপনার চেনা। চলুন একসঙ্গে পড়ি।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="২০১৭ সালে আটজন গবেষক একটি পেপার লেখেন: “Attention Is All You Need”। কোর্সের শুরুতে সেটি খুললে হয়তো প্রথম পাতাতেই থামতেন। এখন এর প্রায় প্রতিটি অংশ আপনার চেনা। চলুন একসঙ্গে পড়ি।"
+      lead={lead}
     >
       <h2>কী সমস্যা ছিল?</h2>
       <p>

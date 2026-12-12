@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/attention-dimensions";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "অ্যাটেনশনের কোডে বেশির ভাগ ভুল অঙ্কে নয়, আকারে। ভালো খবর হলো, মনে রাখতে হয় মাত্র তিনটি সংখ্যা। সেগুলো চিনলে যেকোনো মডেলের অ্যাটেনশনের আকার বলে দেওয়া যায়।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="অ্যাটেনশনের কোডে বেশির ভাগ ভুল অঙ্কে নয়, আকারে। ভালো খবর হলো, মনে রাখতে হয় মাত্র তিনটি সংখ্যা। সেগুলো চিনলে যেকোনো মডেলের অ্যাটেনশনের আকার বলে দেওয়া যায়।"
+      lead={lead}
     >
       <h2>তিনটি সংখ্যা</h2>
       <Table

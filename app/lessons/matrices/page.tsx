@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/matrices";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "একটি বাক্যে অনেক শব্দ, প্রতিটির একটি ভেক্টর। সেগুলো একটির নিচে আরেকটি সাজালে পাওয়া যায় সংখ্যার একটি টেবিল। এর নাম ম্যাট্রিক্স।";
+export const metadata = lessonMetadata(href, lead);
 
 const c = (text: string) => <code>{text}</code>;
 
@@ -11,7 +11,7 @@ export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="একটি বাক্যে অনেক শব্দ, প্রতিটির একটি ভেক্টর। সেগুলো একটির নিচে আরেকটি সাজালে পাওয়া যায় সংখ্যার একটি টেবিল। এর নাম ম্যাট্রিক্স।"
+      lead={lead}
     >
       <h2>তালিকা থেকে টেবিল</h2>
       <p>

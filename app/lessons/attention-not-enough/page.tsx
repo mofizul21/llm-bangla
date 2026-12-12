@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/attention-not-enough";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "“ভালো” প্রশংসা। “ভালো না” প্রশংসা নয়। “খারাপ না” আবার মন্দ নয়। একটি ছোট্ট “না” আগের শব্দের অর্থ উল্টে দেয়। শুধু ওজন দিয়ে মেশানো মডেল এই উল্টানো কেন পারে না, দেখি।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="“ভালো” প্রশংসা। “ভালো না” প্রশংসা নয়। “খারাপ না” আবার মন্দ নয়। একটি ছোট্ট “না” আগের শব্দের অর্থ উল্টে দেয়। শুধু ওজন দিয়ে মেশানো মডেল এই উল্টানো কেন পারে না, দেখি।"
+      lead={lead}
     >
       <h2>চারটি কথা, একটি নিয়ম</h2>
       <Table

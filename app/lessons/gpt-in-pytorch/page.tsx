@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/gpt-in-pytorch";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "মডিউল ৪-এর GPT, একই নকশা, এবার PyTorch-এ। আগে পুরো মডেল আর autograd মিলিয়ে দুটি ফাইল লেগেছিল। এখন একটি ছোট ফাইলেই মডেলটি ১৩০ গুণের বেশি বড়।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="মডিউল ৪-এর GPT, একই নকশা, এবার PyTorch-এ। আগে পুরো মডেল আর autograd মিলিয়ে দুটি ফাইল লেগেছিল। এখন একটি ছোট ফাইলেই মডেলটি ১৩০ গুণের বেশি বড়।"
+      lead={lead}
     >
       <h2>মডেল</h2>
       <div className="wide"><VSCode lesson="my-model" file="gpt.py" /></div>

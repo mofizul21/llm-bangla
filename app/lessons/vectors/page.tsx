@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/vectors";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "এখান থেকে গণিতের অংশ শুরু। ভয়ের কিছু নেই, পুরো অংশে লাগবে যোগ, গুণ আর একটু ধৈর্য। প্রথম ধাপ ভেক্টর, যা আসলে সংখ্যার একটি তালিকা।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="এখান থেকে গণিতের অংশ শুরু। ভয়ের কিছু নেই, পুরো অংশে লাগবে যোগ, গুণ আর একটু ধৈর্য। প্রথম ধাপ ভেক্টর, যা আসলে সংখ্যার একটি তালিকা।"
+      lead={lead}
     >
       <h2>শব্দকে সংখ্যায় আনতে হবে কেন?</h2>
       <p>

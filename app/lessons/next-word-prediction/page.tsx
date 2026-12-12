@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/next-word-prediction";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "রিকশার মডেল উত্তর দেয় একটি সংখ্যায়: ৭৪ টাকা। ভাষার মডেলকে উত্তর দিতে হবে শব্দে। অথচ ভেতরে তার কাছে সংখ্যা ছাড়া কিছু নেই। তাহলে সংখ্যা থেকে শব্দ আসবে কীভাবে?";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="রিকশার মডেল উত্তর দেয় একটি সংখ্যায়: ৭৪ টাকা। ভাষার মডেলকে উত্তর দিতে হবে শব্দে। অথচ ভেতরে তার কাছে সংখ্যা ছাড়া কিছু নেই। তাহলে সংখ্যা থেকে শব্দ আসবে কীভাবে?"
+      lead={lead}
     >
       <h2>সহজ বুদ্ধি: শব্দের আইডি অনুমান করা</h2>
       <p>

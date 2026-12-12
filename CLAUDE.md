@@ -11,15 +11,21 @@ https://algo.monster/courses/llm/llm_course_introduction
 - Lessons are original, not translations. The course is copyrighted, so use only its page order and headings to set scope; write our own text, examples, diagrams and code.
 - Lesson text is in simple Bangla. Keep the standard English term in Bangla script or code (টোকেন, এমবেডিং, `softmax`).
 - Use Bangla examples in code. Python identifiers stay in English.
-- Every lesson ends with "নিজেকে যাচাই করুন" (`Quiz`), except module intros. `Lesson` adds the footer credit and previous/next links.
+- Every lesson ends with "নিজেকে যাচাই করুন" (`Quiz`), except module intros. It must be a direct child of `Lesson`, or it is left out of the structured data. `Lesson` adds the course credit and previous/next links.
 - Numbers quoted in the text must match the real code output.
 
 ## Layout
 
 - `components/lessons.ts`: sections and ordered lesson list. Drives the sidebar and previous/next links.
-- `components/lesson.tsx`: `Lesson`, `Flow` (step diagram), `Table`, `Quiz`, `lessonTitle`.
+- `components/lesson.tsx`: `Lesson`, `Flow` (step diagram), `Table`, `Quiz`, `lessonMetadata`. `lead` is a plain string because it is also the page's meta description.
 - `components/vscode.tsx`: VS Code style view. Reads `content/<folder>/<name>.py` and its saved output `<name>.out.txt`.
-- `components/sidebar.tsx`: fixed column from 64rem, popover drawer below that. It must never push the page content.
+- `components/sidebar.tsx`: fixed column from 64rem, popover drawer below that, opened by the button in the header. It must never push the page content.
+- `components/site.ts`: site URL, name, description and `pageMetadata` (canonical, share cards). Change `siteUrl` here if the domain changes.
+- `components/site-frame.tsx`: header and footer. `components/info-page.tsx`: wrapper for about, contact, privacy, terms.
+- `components/json-ld.tsx`: structured data. `app/sitemap.ts`, `app/robots.ts` and `app/llms.txt/route.ts` build from `lessons.ts`; add new non-lesson pages to the sitemap by hand.
+- `app/contact/actions.ts`: emails the form through Resend. Needs `RESEND_API_KEY` and `CONTACT_TO_EMAIL` (see README). The repo is public, so never put the address in code.
+- Logo: `app/icon.svg`, repeated in `components/logo.tsx`; `favicon.ico`, `apple-icon.png` and `public/icon-*.png`, `public/og.png` are rendered from it.
+- The privacy page says there are no cookies, analytics or database. Update it if that changes.
 - `app/page.tsx` is lesson 1; the rest are `app/lessons/<slug>/page.tsx`.
 - `app/globals.css`: all styles. Avoid class names that are Tailwind utilities (`table`, `contents`); they clash.
 

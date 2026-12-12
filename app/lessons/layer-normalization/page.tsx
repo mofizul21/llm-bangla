@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/layer-normalization";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "রান্নায় একজন মাপে চামচ দিয়ে, আরেকজন বালতি দিয়ে। দুজনের হিসাব মেলাতে আগে একই মাপে আনতে হয়। স্তরের পর স্তর চলতে চলতে শব্দের ভেক্টরও এমন বেমাপ হয়ে যায়। লেয়ার নর্ম সেগুলো এক মাপে আনে।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="রান্নায় একজন মাপে চামচ দিয়ে, আরেকজন বালতি দিয়ে। দুজনের হিসাব মেলাতে আগে একই মাপে আনতে হয়। স্তরের পর স্তর চলতে চলতে শব্দের ভেক্টরও এমন বেমাপ হয়ে যায়। লেয়ার নর্ম সেগুলো এক মাপে আনে।"
+      lead={lead}
     >
       <h2>সমস্যা: সংখ্যা সরে যায়, ফুলে ওঠে</h2>
       <p>

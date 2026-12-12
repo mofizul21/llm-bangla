@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/tokenization";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "মডেলকে লেখা দেওয়ার আগে সেটি টুকরা করতে হয়। প্রতিটি টুকরার নাম টোকেন। প্রশ্ন হলো, টুকরাটা কত বড় হবে?";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="মডেলকে লেখা দেওয়ার আগে সেটি টুকরা করতে হয়। প্রতিটি টুকরার নাম টোকেন। প্রশ্ন হলো, টুকরাটা কত বড় হবে?"
+      lead={lead}
     >
       <h2>লেখা থেকে আইডি</h2>
       <p>

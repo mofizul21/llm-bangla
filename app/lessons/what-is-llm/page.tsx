@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/what-is-llm";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "চ্যাট উইন্ডো, মেমরি, ওয়েব সার্চ সব সরিয়ে ফেললে LLM-এর যা বাকি থাকে তা একটি ফাংশন: লেখা ঢোকে, আর পরের টোকেন কী হতে পারে তার সম্ভাবনার তালিকা বেরোয়।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="চ্যাট উইন্ডো, মেমরি, ওয়েব সার্চ সব সরিয়ে ফেললে LLM-এর যা বাকি থাকে তা একটি ফাংশন: লেখা ঢোকে, আর পরের টোকেন কী হতে পারে তার সম্ভাবনার তালিকা বেরোয়।"
+      lead={lead}
     >
       <h2>নামের তিনটি অংশ</h2>
       <ul>

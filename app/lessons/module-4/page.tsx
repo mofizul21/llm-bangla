@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/module-4";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "মডিউল ৩-এর মডেল পেছনে তাকাতে শিখেছে, তবে তার স্তর মাত্র একটি। সত্যিকারের LLM-এ একই ব্লক বহুবার বসে। এই মডিউলে দেখব গভীর মডেল কেন ভেঙে পড়ে, কী দিয়ে তা সামলানো হয়, আর শেষে পুরো একটি GPT বানাব।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="মডিউল ৩-এর মডেল পেছনে তাকাতে শিখেছে, তবে তার স্তর মাত্র একটি। সত্যিকারের LLM-এ একই ব্লক বহুবার বসে। এই মডিউলে দেখব গভীর মডেল কেন ভেঙে পড়ে, কী দিয়ে তা সামলানো হয়, আর শেষে পুরো একটি GPT বানাব।"
+      lead={lead}
     >
       <h2>এখন পর্যন্ত যা হাতে আছে</h2>
       <p>

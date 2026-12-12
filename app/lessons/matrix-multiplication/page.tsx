@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/matrix-multiplication";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "ম্যাট্রিক্স গুণ কীভাবে করতে হয়, তা আগে দেখেছি। এবার প্রশ্ন অন্য: মডেলের প্রতিটি কোণে এই একটি অপারেশনই কেন? উত্তর হলো, এটি এক চালে অনেক শব্দকে অনেক প্রশ্ন করে।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="ম্যাট্রিক্স গুণ কীভাবে করতে হয়, তা আগে দেখেছি। এবার প্রশ্ন অন্য: মডেলের প্রতিটি কোণে এই একটি অপারেশনই কেন? উত্তর হলো, এটি এক চালে অনেক শব্দকে অনেক প্রশ্ন করে।"
+      lead={lead}
     >
       <h2>আকারটা পড়তে শিখুন</h2>
       <p>

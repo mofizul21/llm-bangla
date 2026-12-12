@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/feed-forward";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "সভায় সবাই মতামত দিল, শুনল। তারপর প্রত্যেকে নিজের টেবিলে ফিরে একা বসে হিসাব মেলায়। অ্যাটেনশন হলো সভা, আর ফিড-ফরোয়ার্ড নেটওয়ার্ক সেই একা বসে ভাবা।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="সভায় সবাই মতামত দিল, শুনল। তারপর প্রত্যেকে নিজের টেবিলে ফিরে একা বসে হিসাব মেলায়। অ্যাটেনশন হলো সভা, আর ফিড-ফরোয়ার্ড নেটওয়ার্ক সেই একা বসে ভাবা।"
+      lead={lead}
     >
       <h2>দুটি ম্যাট্রিক্স, মাঝে একটি বাঁক</h2>
       <p><code>FFN(x) = relu(x @ W1 + b1) @ W2 + b2</code></p>

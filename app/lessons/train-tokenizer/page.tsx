@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/train-tokenizer";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "মডিউল ১-এ BPE হাতে লিখেছিলাম। এবার একই কাজ করব দ্রুত একটি লাইব্রেরি দিয়ে, নিজের গল্পের ওপর। পথে একটি মজার সমস্যা: GPT-2-র নিয়ম বাংলা শব্দকে মাঝখানে কেটে ফেলে।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="মডিউল ১-এ BPE হাতে লিখেছিলাম। এবার একই কাজ করব দ্রুত একটি লাইব্রেরি দিয়ে, নিজের গল্পের ওপর। পথে একটি মজার সমস্যা: GPT-2-র নিয়ম বাংলা শব্দকে মাঝখানে কেটে ফেলে।"
+      lead={lead}
     >
       <h2>আগে শব্দে ভাগ, তারপর BPE</h2>
       <p>

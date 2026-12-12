@@ -1,18 +1,32 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Children, isValidElement, type ReactNode } from "react";
+import { JsonLd, lessonGraph, textOf } from "./json-ld";
 import { lessons, type LessonHref } from "./lessons";
+import { pageMetadata } from "./site";
 
 export function lessonTitle(href: LessonHref) {
   return lessons.find((lesson) => lesson.href === href)!.title;
 }
 
-export function Lesson({ href, lead, children }: { href: LessonHref; lead: ReactNode; children: ReactNode }) {
+/** The lead doubles as the description that search results and share cards show. */
+export function lessonMetadata(href: LessonHref, lead: string) {
+  return pageMetadata({ href, title: lessonTitle(href), description: lead, type: "article" });
+}
+
+/** Each `Quiz` must be a direct child of `Lesson` to be included in the structured data. */
+export function Lesson({ href, lead, children }: { href: LessonHref; lead: string; children: ReactNode }) {
   const index = lessons.findIndex((lesson) => lesson.href === href);
   const previous = lessons[index - 1];
   const next = lessons[index + 1];
+  const quiz = Children.toArray(children).flatMap((child) =>
+    isValidElement<QuizProps>(child) && child.type === Quiz
+      ? [{ question: child.props.question, answer: textOf(child.props.children) }]
+      : [],
+  );
 
   return (
     <main>
+      <JsonLd graph={lessonGraph({ href, description: lead, quiz })} />
       <article className="lesson">
         <h1>{lessons[index].title}</h1>
         <p className="lead">{lead}</p>
@@ -25,9 +39,6 @@ export function Lesson({ href, lead, children }: { href: LessonHref; lead: React
           এটি একটি স্বতন্ত্র বাংলা নোট। বিষয়ের ক্রম ঠিক করতে AlgoMonster-এর{" "}
           <a href="https://algo.monster/courses/llm/llm_course_introduction">Build a (Tiny) LLM from Scratch</a>{" "}
           কোর্স অনুসরণ করা হয়েছে। এখানকার লেখা, ডায়াগ্রাম ও কোড নতুন করে তৈরি।
-          <p className="credit" lang="en">
-            Made with <span role="img" aria-label="love">♥</span> by <a href="https://mofizul.com">Mofizul</a>
-          </p>
         </footer>
       </article>
     </main>
@@ -68,6 +79,8 @@ export function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   );
 }
 
-export function Quiz({ question, children }: { question: string; children: ReactNode }) {
+type QuizProps = { question: string; children: ReactNode };
+
+export function Quiz({ question, children }: QuizProps) {
   return <details><summary>{question}</summary><p>{children}</p></details>;
 }

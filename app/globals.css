@@ -7,7 +7,10 @@
   --line: #dfe3ea;
   --soft: #f4f6f9;
   --accent: #0b62b8;
+  --header: 3.75rem;
 }
+
+html { scroll-padding-top: var(--header); }
 
 @media (prefers-color-scheme: dark) {
   :root {
@@ -54,8 +57,6 @@ body {
 .lesson summary { cursor: pointer; font-weight: 600; }
 .lesson details p { margin: 0.6rem 0 0; }
 .lesson footer { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
-.lesson .credit { margin: 1.25rem 0 0; text-align: center; }
-.credit span { color: #e0245e; }
 
 /* Pipeline diagram */
 .flow { margin-block: 1.75rem; }
@@ -106,9 +107,36 @@ body {
 /* Lesson navigation */
 .lesson .pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 3rem; }
 
+/* Site header */
+.site-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 1.5rem; height: var(--header); padding: 0 1.25rem; background: var(--background); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 0.6rem; margin-right: auto; font-size: 1.1rem; font-weight: 700; white-space: nowrap; }
+.logo { width: 2rem; height: 2rem; flex: none; }
+.site-header nav { display: none; gap: 1.5rem; }
+.site-header nav a:hover, .site-footer a:hover { color: var(--accent); }
+.site-header button { cursor: pointer; padding: 0.5rem 0; white-space: nowrap; }
+@media (min-width: 40rem) { .site-header nav { display: flex; } }
+@media (min-width: 64rem) { .site-header button { display: none; } }
+
+/* Site footer */
+.site-footer { border-top: 1px solid var(--line); padding: 2rem 1.25rem; color: var(--muted); font-size: 0.95rem; text-align: center; }
+.site-footer ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.5rem; margin-bottom: 1rem; }
+.site-footer li a { display: inline-block; padding: 0.35rem 0; color: var(--foreground); }
+.site-footer p a { text-decoration: underline; text-underline-offset: 3px; }
+.site-footer p span { color: #e0245e; }
+
+/* Contact form */
+.contact-form { display: grid; gap: 1.25rem; margin-top: 2rem; }
+.contact-form label { display: grid; gap: 0.35rem; font-weight: 600; }
+.contact-form input, .contact-form textarea { width: 100%; padding: 0.6rem 0.8rem; border: 1px solid var(--muted); border-radius: 6px; background: var(--background); color: var(--foreground); font-weight: 400; }
+.contact-form textarea { min-height: 10rem; resize: vertical; }
+.contact-form button { justify-self: start; cursor: pointer; padding: 0.55rem 1.5rem; border-radius: 6px; background: #0b62b8; color: #fff; font-weight: 600; }
+.contact-form button:hover { background: #094f95; }
+.contact-form button:disabled { opacity: 0.6; cursor: default; }
+.contact-form .trap { position: absolute; left: -100vw; }
+.lesson .form-message { margin: 0; padding: 0.75rem 1rem; border-left: 4px solid #c62828; background: var(--soft); }
+.lesson .form-message.ok { border-color: #2e7d32; }
+
 /* Sidebar: drawer by default, sticky column from 64rem */
-.sidebar-bar { position: sticky; top: 0; z-index: 10; padding: 0.5rem 1.25rem; background: var(--background); border-bottom: 1px solid var(--line); }
-.sidebar-bar button { cursor: pointer; padding: 0.3rem 0; }
 .sidebar { position: fixed; inset: 0 auto 0 0; width: min(18rem, 85vw); height: 100dvh; max-height: none; margin: 0; padding: 1.5rem 1rem; overflow-y: auto; background: var(--background); color: var(--foreground); border: 0; border-right: 1px solid var(--line); line-height: 1.6; }
 .sidebar::backdrop { background: rgb(0 0 0 / 0.5); }
 .sidebar p { font-size: 0.85rem; color: var(--muted); padding: 0 0.75rem; margin-bottom: 0.9rem; }
@@ -121,6 +149,5 @@ body {
 @media (min-width: 64rem) {
   .shell { display: grid; grid-template-columns: 17rem minmax(0, 1fr); }
   .shell-content { grid-column: 2; grid-row: 1; }
-  .sidebar-bar { display: none; }
-  .sidebar { display: block; position: sticky; inset: 0 auto auto auto; top: 0; width: auto; height: 100vh; }
+  .sidebar { display: block; position: sticky; inset: var(--header) auto auto auto; width: auto; height: calc(100vh - var(--header)); }
 }

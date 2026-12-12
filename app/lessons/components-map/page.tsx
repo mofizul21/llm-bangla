@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/components-map";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "এটি পড়ে শেষ করার পাতা নয়, ফিরে আসার পাতা। সামনের কোনো লেসনে পথ হারালে এখানে এসে দেখে নেবেন আপনি কোন অংশে আছেন।";
+export const metadata = lessonMetadata(href, lead);
 
 const c = (text: string) => <code>{text}</code>;
 
@@ -20,7 +20,7 @@ export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="এটি পড়ে শেষ করার পাতা নয়, ফিরে আসার পাতা। সামনের কোনো লেসনে পথ হারালে এখানে এসে দেখে নেবেন আপনি কোন অংশে আছেন।"
+      lead={lead}
     >
       <h2>চারটি অক্ষর মনে রাখুন</h2>
       <Table

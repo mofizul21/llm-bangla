@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/generate-text";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "মডেল শিখেছে, এবার লিখুক। Ollama-তে নেওয়ার আগে পাইথনেই দেখে নিই। এখানে লেখা ঠিক না হলে Ollama-তেও হবে না।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="মডেল শিখেছে, এবার লিখুক। Ollama-তে নেওয়ার আগে পাইথনেই দেখে নিই। এখানে লেখা ঠিক না হলে Ollama-তেও হবে না।"
+      lead={lead}
     >
       <h2>সেই চেনা লুপ</h2>
       <div className="wide"><VSCode lesson="my-model" file="generate.py" /></div>

@@ -20,6 +20,15 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Contact form
+
+The form on `/contact` is emailed through [Resend](https://resend.com). Set these in Vercel (Project > Settings > Environment Variables), then redeploy. For local use, put them in `.env.local`.
+
+- `RESEND_API_KEY`: an API key from Resend.
+- `CONTACT_TO_EMAIL`: the inbox that receives messages. Without a verified domain, Resend only delivers to the address the Resend account was created with.
+
+Until both are set, the form tells visitors that the message could not be sent.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

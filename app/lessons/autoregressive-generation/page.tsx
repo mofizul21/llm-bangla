@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/autoregressive-generation";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "মডেল একবারে একটি মাত্র শব্দ অনুমান করে। তাহলে পুরো রচনা লেখে কীভাবে? নিজের লেখা শব্দ আবার নিজেকেই পড়িয়ে। চার লাইনের একটি লুপ, ChatGPT-র লেখা তৈরির মূলে এটিই।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="মডেল একবারে একটি মাত্র শব্দ অনুমান করে। তাহলে পুরো রচনা লেখে কীভাবে? নিজের লেখা শব্দ আবার নিজেকেই পড়িয়ে। চার লাইনের একটি লুপ, ChatGPT-র লেখা তৈরির মূলে এটিই।"
+      lead={lead}
     >
       <h2>লুপটি</h2>
       <Flow

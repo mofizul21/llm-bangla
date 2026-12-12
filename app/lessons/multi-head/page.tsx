@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/multi-head";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "একটি খবর যাচাই করতে আপনি একজনকে জিজ্ঞেস করেন কখন ঘটেছে, আরেকজনকে কে ছিল। দুটো প্রশ্ন গুলিয়ে একবারে করলে দুটোরই আধখানা উত্তর আসে। অ্যাটেনশনেরও তাই একাধিক হেড লাগে।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="একটি খবর যাচাই করতে আপনি একজনকে জিজ্ঞেস করেন কখন ঘটেছে, আরেকজনকে কে ছিল। দুটো প্রশ্ন গুলিয়ে একবারে করলে দুটোরই আধখানা উত্তর আসে। অ্যাটেনশনেরও তাই একাধিক হেড লাগে।"
+      lead={lead}
     >
       <h2>এক হেডে দুই প্রশ্ন</h2>
       <p>

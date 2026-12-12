@@ -1,10 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Quiz } from "@/components/lesson";
+import { pageMetadata, siteDescription, siteName } from "@/components/site";
 import { VSCode } from "@/components/vscode";
 
-export const metadata: Metadata = {
-  title: lessonTitle("/"),
-};
+const lead =
+  "ফোনে “কেমন” লিখলে কীবোর্ড নিজেই “আছো” দেখায়। ChatGPT-র মূল কাজও এটাই: এ পর্যন্ত যা লেখা হয়েছে তা দেখে পরের শব্দ অনুমান করা। পার্থক্য হলো, সে অনেক পেছন পর্যন্ত দেখে এবং অনেক ভালো অনুমান করে।";
+
+export const metadata = pageMetadata({
+  href: "/",
+  title: { absolute: `${siteName}: শূন্য থেকে নিজের ছোট্ট ভাষা মডেল` },
+  description: siteDescription,
+});
 
 const pipeline = [
   ["টোকেন", "লেখাকে ছোট ছোট টুকরায় ভাগ করে প্রতিটিকে একটি নম্বর দেওয়া হয়।"],
@@ -18,13 +23,7 @@ export default function Page() {
   return (
     <Lesson
       href="/"
-      lead={
-        <>
-          ফোনে &ldquo;কেমন&rdquo; লিখলে কীবোর্ড নিজেই &ldquo;আছো&rdquo; দেখায়। ChatGPT-র মূল কাজও এটাই:
-          এ পর্যন্ত যা লেখা হয়েছে তা দেখে পরের শব্দ অনুমান করা। পার্থক্য হলো, সে অনেক পেছন পর্যন্ত
-          দেখে এবং অনেক ভালো অনুমান করে।
-        </>
-      }
+      lead={lead}
     >
         <p>
           এই লেসনে আমরা দুটি ছোট প্রোগ্রাম দিয়ে সেই পার্থক্যটা নিজের চোখে দেখব। তারপর দেখব পুরো পথটা
@@ -176,14 +175,12 @@ export default function Page() {
         </ol>
 
         <h2>নিজেকে যাচাই করুন</h2>
-        <details>
-          <summary>next_word.py কেন &ldquo;মিনা&rdquo;-র পরে চা আর দুধের মধ্যে বাছতে পারেনি?</summary>
-          <p>সে শুধু ঠিক আগের শব্দটি দেখে। চা না দুধ, তা ঠিক করে &ldquo;সকালে&rdquo; বা &ldquo;রাতে&rdquo;, যা আরও এক শব্দ পেছনে।</p>
-        </details>
-        <details>
-          <summary>look_back.py-তে &ldquo;মিনা&rdquo;-র প্রাসঙ্গিকতাও ৩.০ করে দিলে কী হবে?</summary>
-          <p>মনোযোগ দুই শব্দে সমান ভাগ হবে, ০.৫ করে। &ldquo;মিনা&rdquo; কোনো পক্ষে ভোট দেয় না, তাই চায়ের স্কোর কমে ২ হবে আর সম্ভাবনা ০.৯৮ থেকে নেমে প্রায় ০.৮৮ হবে।</p>
-        </details>
+        <Quiz question="next_word.py কেন “মিনা”-র পরে চা আর দুধের মধ্যে বাছতে পারেনি?">
+          সে শুধু ঠিক আগের শব্দটি দেখে। চা না দুধ, তা ঠিক করে &ldquo;সকালে&rdquo; বা &ldquo;রাতে&rdquo;, যা আরও এক শব্দ পেছনে।
+        </Quiz>
+        <Quiz question="look_back.py-তে “মিনা”-র প্রাসঙ্গিকতাও ৩.০ করে দিলে কী হবে?">
+          মনোযোগ দুই শব্দে সমান ভাগ হবে, ০.৫ করে। &ldquo;মিনা&rdquo; কোনো পক্ষে ভোট দেয় না, তাই চায়ের স্কোর কমে ২ হবে আর সম্ভাবনা ০.৯৮ থেকে নেমে প্রায় ০.৮৮ হবে।
+        </Quiz>
 
         <p style={{ marginTop: "2rem" }}>
           পরের লেসনে দেখব LLM আসলে কী, আর সে কী পারে ও কী পারে না।

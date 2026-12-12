@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/training-vs-inference";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "রান্না শেখা আর রান্না করা এক কাজ নয়। শেখার সময় চেখে দেখে রেসিপি বদলান। শেখা হয়ে গেলে রেসিপি ধরে শুধু রাঁধেন। মডেলেরও ঠিক এই দুটি অবস্থা।";
+export const metadata = lessonMetadata(href, lead);
 
 const steps = [
   { name: "১. অনুমান", text: "ফরোয়ার্ড পাস: ইনপুট থেকে সম্ভাবনা" },
@@ -16,7 +16,7 @@ export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="রান্না শেখা আর রান্না করা এক কাজ নয়। শেখার সময় চেখে দেখে রেসিপি বদলান। শেখা হয়ে গেলে রেসিপি ধরে শুধু রাঁধেন। মডেলেরও ঠিক এই দুটি অবস্থা।"
+      lead={lead}
     >
       <h2>ফরোয়ার্ড পাস: দুই অবস্থাতেই লাগে</h2>
       <p>

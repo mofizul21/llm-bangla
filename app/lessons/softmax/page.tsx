@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Flow, Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Flow, Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/softmax";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "চা পেয়েছে ৩, দুধ ২, রাতে −১। চা এগিয়ে, কিন্তু কতটা? কাঁচা স্কোর তা বলে না। সফটম্যাক্স যেকোনো স্কোরকে এমন ভাগে বদলায়, যা শতাংশের মতো পড়া যায়।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="চা পেয়েছে ৩, দুধ ২, রাতে −১। চা এগিয়ে, কিন্তু কতটা? কাঁচা স্কোর তা বলে না। সফটম্যাক্স যেকোনো স্কোরকে এমন ভাগে বদলায়, যা শতাংশের মতো পড়া যায়।"
+      lead={lead}
     >
       <h2>সম্ভাবনা হতে হলে দুটি শর্ত</h2>
       <ul>

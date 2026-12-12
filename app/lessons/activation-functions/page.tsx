@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import { Lesson, Quiz, Table, lessonTitle } from "@/components/lesson";
+import { Lesson, Quiz, Table, lessonMetadata } from "@/components/lesson";
 import { VSCode } from "@/components/vscode";
 
 const href = "/lessons/activation-functions";
-export const metadata: Metadata = { title: lessonTitle(href) };
+const lead = "আগের লেসনে আটকে গিয়েছিলাম: যত স্তরই দিই, সব মিলে একটি সরল স্তর। সমাধান হাস্যকর রকম সহজ। দুই স্তরের মাঝে ছোট একটি নিয়ম বসাই: ঋণাত্মক হলে শূন্য।";
+export const metadata = lessonMetadata(href, lead);
 
 export default function Page() {
   return (
     <Lesson
       href={href}
-      lead="আগের লেসনে আটকে গিয়েছিলাম: যত স্তরই দিই, সব মিলে একটি সরল স্তর। সমাধান হাস্যকর রকম সহজ। দুই স্তরের মাঝে ছোট একটি নিয়ম বসাই: ঋণাত্মক হলে শূন্য।"
+      lead={lead}
     >
       <h2>ReLU: একটি দরজা</h2>
       <p><code>relu(z) = max(0, z)</code></p>
