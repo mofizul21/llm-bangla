@@ -30,10 +30,16 @@ https://algo.monster/courses/llm/llm_course_introduction
 3. Create `app/lessons/<slug>/page.tsx`, using an existing lesson as the pattern. Wrap `VSCode` in `<div className="wide">`.
 4. Run `npx eslint .` and `npx next build`, then check the page at desktop and mobile widths.
 
-## Progress: all 53 pages done
+## Status: all 53 pages done and pushed
 
 - 44 pages follow the AlgoMonster course: intro, fundamentals (5), linear algebra (4), Modules 1-4 (5, 7, 11, 11).
 - Module 5 (9) is our own addition. Course goal: the student trains a tiny story model (`golpo`, Bangla and English) and runs it in Ollama.
+- Now: the owner is studying the full course from lesson 1, and will build the model in Module 5 after that. No pages are pending.
+- Ollama 0.40.22 is installed on the owner's Mac, with a tested `golpo` already in it. `ollama create golpo` in Module 5 will replace it with the owner's own.
+
+## Finishing work
+
+When a change is done and lint, build and page checks pass, commit and push to `main` without asking.
 
 ## Module 5 scripts
 
